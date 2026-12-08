@@ -10,7 +10,7 @@ count:
 look:
   style: floating
   color: pink
-  background: 12060f
+  background: none
 
 cards:
   about:
