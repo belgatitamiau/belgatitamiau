@@ -15,7 +15,7 @@ look:
 
 cards:
   about:
-    headline: "I build *small tools* for the things I use"
+    headline: "I build *small tools*"
     lines:
       - "Kotlin, Python and Linux, mostly around gaming hardware and keyboards."
       - "Built for myself first, then shared."
