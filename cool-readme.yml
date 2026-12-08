@@ -1,7 +1,7 @@
 # Settings: https://github.com/pedrocatalao/github-cool-readme#settings
 user: belgatitamiau
 
-show: [about, languages, summary, weekly, streaks, repos]
+show: [about, languages, summary, weekly]
 
 count:
   private: true
@@ -23,4 +23,3 @@ cards:
       Focus: "Android and hardware tools"
       Stack: "Kotlin, Python, Linux"
       Projects: "KairoPad, macropad configurator"
-  # Contributions, weekly rhythm and streaks come back once there's more history to show.
