@@ -1,0 +1,36 @@
+# Vendored from pedrocatalao/github-cool-readme (MIT, see LICENSE next to this file), with the
+# pink colour added to the palette. Kept in this repo so the profile doesn't depend on a fork.
+name: Cool README cards
+
+description: Animated SVG stat cards for the profile README
+
+inputs:
+  token:
+    description: Classic personal access token with the repo, read:org and read:user scopes
+    required: true
+  config:
+    description: Path to the settings file
+    default: cool-readme.yml
+  output:
+    description: Directory to write the SVGs to
+    default: stats
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+    - name: Install
+      shell: bash
+      run: npm ci --omit=dev --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+    - name: Generate cards
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        CONFIG: ${{ inputs.config }}
+        OUTPUT: ${{ inputs.output }}
+      run: |
+        args=(--out "$OUTPUT")
+        if [ -f "$CONFIG" ]; then args+=(--config "$CONFIG"); fi
+        node "$GITHUB_ACTION_PATH/src/cli.ts" "${args[@]}"
