@@ -1,24 +1,3 @@
-# belgatitamiau
-
-I build small tools for the things I use. When a device has no software, I write it.
-
-## Projects
-
-**[KairoPad](https://github.com/belgatitamiau/kairopad-wifi)** · `Kotlin` `Android`
-
-Use an Android phone and any external gamepad (GameSir, Xbox, DualShock, 8BitDo) as a wireless
-Xbox 360 controller on your PC. No drivers, no root. Four players, rumble and a live dashboard.
-
-**[Macropad 12 keys + 2 knobs](https://github.com/belgatitamiau/macropad-12-Keys-2-Knobs--514c-8850)** · `Python`
-
-Configurator, LED control and Linux tools for a `514c:8850` macropad from Aliexpress, the kind
-that ships with a Windows-only app and no documentation.
-
-## Numbers
-
-Everything below is generated every two hours by [github-cool-readme](https://github.com/pedrocatalao/github-cool-readme),
-from my own public and private work.
-
 <!-- cool-readme:start -->
 <!-- Cards by github-cool-readme: https://github.com/pedrocatalao/github-cool-readme -->
 <p align="center">
