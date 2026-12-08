@@ -9,8 +9,8 @@ count:
 
 look:
   style: floating
-  color: github
-  background: none
+  color: pink
+  background: 12060f
 
 cards:
   about:
