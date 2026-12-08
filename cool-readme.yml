@@ -1,7 +1,7 @@
 # Settings: https://github.com/pedrocatalao/github-cool-readme#settings
 user: belgatitamiau
 
-show: [about, languages, summary, repos]
+show: [about, languages, summary, weekly, streaks, repos]
 
 count:
   private: true
