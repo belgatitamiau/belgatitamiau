@@ -1,17 +1,16 @@
 # Settings: https://github.com/pedrocatalao/github-cool-readme#settings
 user: belgatitamiau
 
-show: [about, languages, summary, weekly]
+show: [summary, languages, contributions, streaks]
 
 count:
   private: true
   orgs: true
 
 look:
-  style: classic
-  color: cyan
+  style: floating
+  color: github
   background: none
-  border: true
 
 cards:
   about:
