@@ -20,11 +20,28 @@ jobs:
         with:
           token: ${{ secrets.CARDS_TOKEN }}
           output: ${{ runner.temp }}/cards
+      # The publishing runs in a job of its own: switching to the cards branch would throw away the
+      # action's own files in this one, and its post step needs them.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: ${{ runner.temp }}/cards
+          if-no-files-found: warn
+
+  publish:
+    needs: cards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: cards
+          path: ${{ runner.temp }}/cards
       # The cards live on their own branch, as a single commit replaced on each change, so they
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch
         run: |
-          # With "cards: []" in cool-readme.yml the cards are off, and there's nothing to publish.
           if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then echo "No cards: they're off"; exit 0; fi
           git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true # not there on the first run
           git switch --quiet --orphan cards
